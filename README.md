@@ -41,8 +41,8 @@ cp .env.example .env
 docker compose up --build
 ```
 
-- **Frontend PWA:** http://localhost:5173 (proxies `/api` and `/ws` to `server:3000`)
-- **Backend API:** http://localhost:3000
+- **Frontend PWA:** [https://krikbuzzlive-olive.vercel.app/](https://krikbuzzlive-olive.vercel.app/)
+- **Backend API:** [https://krikbuzz-live-zcj0.onrender.com](https://krikbuzz-live-zcj0.onrender.com)
 - **Health Check:** http://localhost:3000/api/health
 - **Seeded Admin:** `admin@krikbuzz.live` / `Admin@1234`
 
