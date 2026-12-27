@@ -9,8 +9,16 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export function createPool(databaseUrl: string): pg.Pool {
+  const dbUrl = databaseUrl || process.env.DATABASE_URL || '';
+  const isLocalDockerOrLoopback = /(localhost|127\.0\.0\.1|@postgres[:/])/i.test(dbUrl);
+  const needsSsl =
+    dbUrl.includes('render.com') ||
+    dbUrl.includes('sslmode=') ||
+    (process.env.NODE_ENV === 'production' && !isLocalDockerOrLoopback);
+
   return new Pool({
-    connectionString: databaseUrl,
+    connectionString: dbUrl,
+    ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
     max: 20,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 10_000,

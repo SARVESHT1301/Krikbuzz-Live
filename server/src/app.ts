@@ -42,8 +42,27 @@ export async function buildApp(config: AppConfig): Promise<AppInstance> {
     logger: false,
   });
 
+  const allowedOrigins = config.corsOrigin
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
   await app.register(cors, {
-    origin: config.corsOrigin === '*' ? true : config.corsOrigin.split(','),
+    origin: (origin, cb) => {
+      if (!origin) return cb(null, true);
+      if (allowedOrigins.includes('*') || allowedOrigins.length === 0) {
+        return cb(null, true);
+      }
+      if (
+        allowedOrigins.includes(origin) ||
+        origin === 'http://localhost:5173' ||
+        origin === 'http://127.0.0.1:5173' ||
+        /^https:\/\/[a-z0-9.-]+\.vercel\.app$/i.test(origin)
+      ) {
+        return cb(null, true);
+      }
+      return cb(null, false);
+    },
     credentials: true,
   });
 

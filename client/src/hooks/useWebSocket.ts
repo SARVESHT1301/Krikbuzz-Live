@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { api } from '../api';
+import { WS_BASE_URL } from '../config';
 import { useMatchStore } from '../store/useMatchStore';
 import type { BallEvent, ChatMessage } from '../types';
 
@@ -55,8 +56,7 @@ export function useMatchWebSocket(matchId: string) {
       }
 
       const since = useMatchStore.getState().lastSeq;
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const wsUrl = `${protocol}//${window.location.host}/ws?matchId=${encodeURIComponent(matchId)}&since=${since}`;
+      const wsUrl = `${WS_BASE_URL}?matchId=${encodeURIComponent(matchId)}&since=${since}`;
 
       useMatchStore
         .getState()

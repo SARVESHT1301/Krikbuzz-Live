@@ -21,8 +21,13 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Never cache API calls or WebSocket upgrades
-  if (url.pathname.startsWith('/api') || url.pathname.startsWith('/ws') || request.method !== 'GET') {
+  // Never intercept cross-origin requests (e.g. Render API/WS), API calls, or WebSocket upgrades
+  if (
+    url.origin !== self.location.origin ||
+    url.pathname.startsWith('/api') ||
+    url.pathname.startsWith('/ws') ||
+    request.method !== 'GET'
+  ) {
     return;
   }
 

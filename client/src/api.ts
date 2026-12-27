@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './config';
 import type {
   AuthUser,
   BallEvent,
@@ -42,7 +43,8 @@ async function request<T>(
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(path, { ...options, headers });
+  const url = `${API_BASE_URL}${path}`;
+  const res = await fetch(url, { ...options, headers });
   let data: any = null;
   try {
     data = await res.json();
